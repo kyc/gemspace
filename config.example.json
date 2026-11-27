@@ -1,0 +1,64 @@
+{
+  "configVersion": 1,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 7677,
+    "publicBaseUrl": null,
+    "allowedHosts": [],
+    "trustProxy": "loopback",
+    "maxBodyBytes": 8388608,
+    "outputBudgetBytes": 32768,
+    "toolProfile": "compact"
+  },
+  "workspaces": {
+    "allowedRoots": [
+      "~/Work"
+    ],
+    "worktreeRoot": "~/.local/share/gemspace/worktrees"
+  },
+  "storage": {
+    "stateDir": "~/.local/share/gemspace"
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "requests": true,
+    "toolCalls": true,
+    "shellCommands": false
+  },
+  "oauth": {
+    "accessTokenTtlSeconds": 3600,
+    "refreshTokenTtlSeconds": 2592000,
+    "refreshTokenGraceSeconds": 30,
+    "scopes": [
+      "gemspace"
+    ],
+    "allowedResourceUrls": [],
+    "allowedRedirectHosts": [
+      "oauth-redirect.googleusercontent.com",
+      "oauth-redirect-sandbox.googleusercontent.com",
+      "oauth-redirect-test.googleusercontent.com",
+      "gemini.google.com",
+      "localhost",
+      "127.0.0.1",
+      "[::1]"
+    ],
+    "maxRegisteredClients": 128
+  },
+  "agentd": {
+    "enabled": false,
+    "stateDir": "~/.local/share/devspace",
+    "configDir": null,
+    "command": null,
+    "defaultWriteMode": "full_access",
+    "idleTimeoutMs": 300000,
+    "startupTimeoutMs": 15000,
+    "requestTimeoutMs": 30000
+  },
+  "maintenance": {
+    "enabled": true,
+    "cleanupIntervalSeconds": 900,
+    "staleWorktreeTtlHours": 24,
+    "pruneOnStartup": true
+  }
+}

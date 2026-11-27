@@ -1,0 +1,53 @@
+{
+  "name": "gemspace",
+  "version": "0.2.0",
+  "description": "Lightweight Gemini-focused local coding MCP server with hardened OAuth 2.1 and async workspace tools.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kyc/gemspace.git"
+  },
+  "homepage": "https://github.com/kyc/gemspace#readme",
+  "bugs": {
+    "url": "https://github.com/kyc/gemspace/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "gemini",
+    "gemini-web",
+    "oauth2",
+    "cloudflare-tunnel",
+    "coding-agent"
+  ],
+  "type": "module",
+  "main": "dist/cli.js",
+  "engines": {
+    "node": ">=22.19 <27"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "bin": {
+    "gemspace": "bin/gemspace.js"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm clean && tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts serve",
+    "start": "node dist/cli.js serve",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test --test-concurrency=1 \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.0.0",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "diff": "^8.0.3",
+    "express": "^5.2.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.9.1",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3"
+  }
+}
