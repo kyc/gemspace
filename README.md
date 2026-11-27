@@ -69,7 +69,7 @@ pnpm build
 ./bin/gemspace.js doctor
 ```
 
-检查项涵盖 Node 版本、`config.json` Schema、`auth.json`、`allowedRoots`、SQLite 状态库、`git`、`rg`、`devspace-agentd`（实时 Protocol v9 握手探测）以及 `worktreeRoot` 与 `allowedRoots` 兼容性。
+检查项涵盖 Node 版本、`config.json` Schema、`auth.json`、`allowedRoots`、`trustProxy`、SQLite 状态库、`git`、`rg`、`devspace-agentd`（`daemon.status` 状态探测）以及 `worktreeRoot` 与 `allowedRoots` 兼容性。
 
 ### 4. 启动服务
 
@@ -167,6 +167,7 @@ pnpm test        # 运行全部单元与端到端回归测试
 ## 文档索引
 
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)：本地服务 + Cloudflare Tunnel + Gemini Web OAuth + `space-init` Skill 端到端部署指南
+- [`docs/PUBLISHING.md`](docs/PUBLISHING.md)：GitHub 发布流程、分支/作者身份隔离与持续脱敏检查规范
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：系统架构、安全防线、Worktree 生命周期与进程运行时设计
 - [`docs/TOOLS-AND-CONFIG.md`](docs/TOOLS-AND-CONFIG.md)：MCP 工具详细契约、`config.json` 配置参考、环境变量与故障排查
 - [`docs/skills/space-init/SKILL.md`](docs/skills/space-init/SKILL.md)：面向 Gemini Web 的轻量工作流 Skill 模板（`space-init`）

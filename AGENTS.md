@@ -19,7 +19,7 @@
   - `full` 档位额外暴露 5 个单次工具：`glob`、`grep`（`search.ts`）、`git_status`（`git.ts`）、`write_file`、`edit_file`（`fs.ts`，与 `apply_edits` 共享行号前缀误粘贴高置信度提示）。
   - `subagent.ts`（6 个 `subagent_*` 工具）：**已暂停开发**；默认在 `init` 中关闭，非明确需求不扩展其接口，仅保持既有桥接回归通过。
 - `src/runtime/`：`process-sessions.ts`（异步进程会话、`cmds[]` 原始流层 hex delimiter 解析、已退出会话清洗归档与全局 LRU 淘汰、POSIX 进程组回收）、`activity-log.ts`、`maintenance.ts`（后台定时巡检与过期回收）、`agentd-client.ts` / `agentd-discovery.ts`（Protocol v9 桥接，已暂停开发）。
-- `docs/`：`DEPLOYMENT.md`、`ARCHITECTURE.md`、`TOOLS-AND-CONFIG.md`、`skills/space-init/SKILL.md`、`E2E-LOCAL-TEST.md` / `e2e-local-mcp.mjs`。
+- `docs/`：`DEPLOYMENT.md`、`PUBLISHING.md`、`ARCHITECTURE.md`、`TOOLS-AND-CONFIG.md`、`skills/space-init/SKILL.md`、`E2E-LOCAL-TEST.md` / `e2e-local-mcp.mjs`。
 - `test/`：覆盖 OAuth 安全、MCP 传输层、工具契约与 `tools/list` 分项字节预算、Worktree 生命周期、维护巡检、控制台安全、CLI 与 `agentd` 桥接。
 
 ## 常用命令
@@ -37,6 +37,7 @@
 2. **传输与鉴权安全**：OAuth `redirect_uri` 仅允许远程 `https:` 与 loopback `http:`/`https:`；反代部署 `trustProxy` 严禁设为宽松 `true`；`/ui` 与 `/healthz?details=1` 仅允许本机直连（拒绝含代理转发头请求）；`/mcp` 所有异常必须返回合法 JSON-RPC 2.0 响应体。
 3. **工具 Schema 与体积门禁**：为兼容 Gemini Function Calling，互斥参数采用平铺可选字段 + 运行时 `ProtocolError(InvalidParams)` 校验，避免顶层 `oneOf`/`anyOf`。新增或改动工具字段后必须通过 `test/tools-fs-search.test.ts` 中的 `tools/list` 分项字节预算断言（`compact` 核心 8 工具总计 `<= 27.5 KiB`）。
 4. **文档与配置同步**：修改工具入参/出参、默认值或 CLI 选项时，同步更新 `docs/TOOLS-AND-CONFIG.md`、`README.md` 与 `config.example.json`。
+5. **公开仓库发布与脱敏门禁**：后续提交与推送至公开 GitHub 仓库必须遵循 `docs/PUBLISHING.md`——使用 GitHub noreply 邮箱提交、禁止将旧私有历史分支直接 `merge`/`push` 至远端 `main`、禁止入库本机绝对路径/个人邮箱/真实域名/内部过程文档或凭据，推送前须核对 `git log origin/main..HEAD` 作者元数据并完成敏感词扫描。
 
 ## 通用开发与修改规范
 

@@ -56,7 +56,7 @@
 #### `git_status`
 - **入参**：`workspace_id`、`path?`、`stat_only?`、`include_diff?`（默认 `true`）、`max_diff_bytes?`（默认 `16384`，范围 `1024..65536`）。
 - **返回**：`is_git_repo`、`branch?`、`ahead?`、`behind?`、`staged[]`、`unstaged[]`、`untracked[]`、`diff_stat`、`diff?`、`diff_truncated`。
-- **说明**：统一注入硬化只读参数（`--no-optional-locks -c core.fsmonitor=false -c diff.external= -c gpg.program=false --no-pager -c core.quotePath=false`），防锁冲突与外部 diff/hook 干扰，正确输出中文与空格路径；无 `HEAD` 的新建仓库合并 `--cached` 与工作区 diff。
+- **说明**：统一注入硬化只读参数（`--no-optional-locks -c core.fsmonitor=false -c gpg.program=false -c gpg.openpgp.program=false -c gpg.ssh.program=false -c gpg.x509.program=false --no-pager -c core.quotePath=false`），防锁冲突与慢钩子干扰，正确输出中文与空格路径；无 `HEAD` 的新建仓库合并 `--cached` 与工作区 diff。
 
 ---
 
@@ -75,7 +75,7 @@
 #### `apply_edits`
 - **入参**：`workspace_id`、`files: [{ path, edits? | create?, overwrite? }]`（1～50 个文件）、`best_effort?`（默认 `false`，全量原子校验）、`dry_run?`、`verify?`（落盘后可选执行的单次校验命令）、`verify_cwd?`、`verify_yield_ms?`（默认 `30000`，上限 `55000`）。
 - **返回**：`dry_run`、`best_effort`、`applied_count`、`failed_count`、`total_additions`、`total_removals`、`files[]`、`verify?`（含 `session_id` 与 `abnormal_exit?`；失败且输出截断时文本头同步附带 `session_id`，可通过 `exec_poll(offset_bytes/tail_bytes)` 无副作用重读完整报错）、`verify_error?`（`verify` 启动失败时保留已落盘文件结果并回报启动错误）。
-- **说明**：默认全量内存校验后再落盘（任意失败则 0 文件写入）；开启 `best_effort: true` 时按文件原子提交成功项，并为失败文件返回漂移行上下文。
+- **说明**：默认两阶段执行——先全量内存校验所有文件（任意校验失败则 0 文件落盘），再逐文件通过临时文件 + `rename` 原子替换；开启 `best_effort: true` 时跳过校验失败项、提交通过项，并为失败文件返回漂移行上下文。
 
 ---
 

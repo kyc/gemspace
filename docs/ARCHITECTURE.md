@@ -72,7 +72,7 @@ devspace-agentd (独立多 Agent 运行时，独占 ~/.local/share/devspace/)
 4. **令牌生命周期与 RFC 9728 发现**：
    - 支持带可选宽限期（`refreshTokenGraceSeconds`）的原子 Refresh Token 轮换；
    - `revokeTokenForClient` 严格按 `client_id` 归属约束删除（RFC 7009 §2.1）；
-   - `oauth_clients` 内存缓存 + `maxRegisteredClients` 上限（满载时自动淘汰无活跃令牌的空闲客户端）+ 节流清理过期令牌；
+   - `oauth_clients` 直查 SQLite（吊销即时生效，无陈旧缓存）+ `maxRegisteredClients` 上限（满载时自动淘汰无活跃令牌的空闲客户端）+ 节流清理过期令牌；
    - 所有端点 URL 与 Protected Resource Metadata 均保留 `publicBaseUrl` 子路径前缀；
    - `requireBearerAuth` 统一校验令牌有效性、过期时间（`expiresAt <= now`）、RFC 8707 `resource` 归属与 scope，401/403 响应均携带符合 RFC 9728 的 `WWW-Authenticate` 头。
 5. **限流与授权码池反 DoS**：
@@ -100,7 +100,7 @@ devspace-agentd (独立多 Agent 运行时，独占 ~/.local/share/devspace/)
   - 过期 worktree 强删前运行 `git status --porcelain` 脏检查，未提交改动默认保留（`maintenance.dirtyStalePolicy`），并跳过有活跃进程/子代理的会话；
   - `gemspace cleanup` 检测到同 host:port 的存活服务时拒绝 destructive worktree 清理（`--force` 覆盖）。
 - **指令文件防护**：根级 `AGENTS.md`/`CLAUDE.md` 与嵌套指令文件发现一律拒绝符号链接，跳过项在 `open_workspace` 返回中显式上报（`skipped_instruction_files`），防止不可信仓库将本机任意文件注入模型上下文。
-- **冷启动紧凑快照（`snapshot.ts`）**：`open_workspace` 以 300ms 超时、fail-open 策略并行采集硬化只读 Git 摘要（分支、暂存/未暂存/未跟踪计数、近 3 条提交）与根目录 manifest/scripts 摘要，总输出严格限制在 `≤1.5 KB`。
+- **冷启动紧凑快照（`snapshot.ts`）**：`open_workspace` 以 400ms 超时、fail-open 策略并行采集硬化只读 Git 摘要（分支、暂存/未暂存/未跟踪计数、近 3 条提交）与根目录 manifest/scripts 摘要，总输出严格限制在 `≤1.5 KB`。
 
 ---
 
